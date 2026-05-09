@@ -10,14 +10,10 @@ type PetCardProps = {
   onToggleSelection: () => void
 }
 
+// https://dribbble.com/shots/19687689-Assets
+
 const Card = styled.article`
   position: relative;
-  transform: translateY(0);
-  transition: transform 180ms ease;
-
-  &:hover {
-    transform: translateY(-4px);
-  }
 
   &:hover .pet-card-actions,
   &:focus-within .pet-card-actions {
@@ -30,14 +26,22 @@ const ImageWrap = styled(Link)<{ $selected: boolean }>`
   display: block;
   position: relative;
   overflow: hidden;
-  border: 1px solid
-    ${({ theme, $selected }) => ($selected ? theme.colors.accent : theme.colors.line)};
+  border-radius: 6px;
+  border: ${({ $selected }) => ($selected ? '3px' : '1px')} solid
+    ${({ theme, $selected }) => ($selected ? theme.colors.primary : theme.colors.line)};
+
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.035);
+  }
 `
 
 const Preview = styled.img`
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  transform: scale(1);
+  transition: transform 220ms ease;
 `
 
 const TitleShade = styled.div`
@@ -56,18 +60,19 @@ const Title = styled.h3`
   margin: 0;
   z-index: 1;
   color: #fffdf9;
-  font-family: 'Fraunces', serif;
-  font-size: 1.2rem;
+  font-family: 'Sora', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
   line-height: 1.05;
 `
 
 const HoverActions = styled.div<{ $selected: boolean }>`
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   opacity: ${({ $selected }) => ($selected ? 1 : 0)};
   transform: translateY(${({ $selected }) => ($selected ? '0' : '-4px')});
   transition:
@@ -82,8 +87,8 @@ const HoverActions = styled.div<{ $selected: boolean }>`
 `
 
 const HiddenCheckbox = styled.input`
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   margin: 0;
   accent-color: ${({ theme }) => theme.colors.primary};
 `
@@ -92,26 +97,26 @@ const SelectControl = styled.label`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   border: 1px solid rgba(130, 130, 130, 0.28);
   background: rgba(244, 244, 244, 0.96);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
   cursor: pointer;
   backdrop-filter: blur(10px);
 `
 
 const DetailLink = styled(Link)`
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   display: inline-grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid rgba(130, 130, 130, 0.28);
   background: rgba(244, 244, 244, 0.96);
   color: #3d342f;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(10px);
 `
 
@@ -143,7 +148,7 @@ export function PetCard({ pet, isSelected, onToggleSelection }: PetCardProps) {
           aria-label={`View details for ${pet.title}`}
           onClick={(event) => event.stopPropagation()}
         >
-          <Eye size={18} />
+          <Eye size={15} />
         </DetailLink>
       </HoverActions>
     </Card>

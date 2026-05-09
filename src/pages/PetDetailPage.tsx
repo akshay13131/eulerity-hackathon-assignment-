@@ -3,16 +3,15 @@ import {
   CalendarDays,
   CheckSquare,
   ExternalLink as ExternalLinkIcon,
-  FolderOpen,
   Globe,
   HardDrive,
   ImageUp,
-  LoaderCircle,
   TriangleAlert,
 } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import styled from 'styled-components'
 
+import { PetDetailSkeleton } from '../components/PageSkeletons'
 import { StatusState } from '../components/StatusState'
 import { usePetsCatalog } from '../context/PetsContext'
 import { useSelection } from '../context/SelectionContext'
@@ -20,7 +19,7 @@ import { formatBytes, formatDate } from '../utils/format'
 
 const Stack = styled.div`
   display: grid;
-  gap: 22px;
+  gap: 18px;
 `
 
 const BackLink = styled(Link)`
@@ -65,7 +64,7 @@ const Eyebrow = styled.span`
 
 const Title = styled.h1`
   margin: 10px 0 12px;
-  font-family: 'Fraunces', serif;
+  font-family: 'Sora', sans-serif;
   font-size: clamp(2.2rem, 5vw, 4rem);
   line-height: 0.98;
 `
@@ -79,14 +78,14 @@ const Description = styled.p`
 const MetaList = styled.dl`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 18px 14px;
   margin: 0;
 `
 
 const MetaCard = styled.div`
   padding: 16px;
   border-radius: 10px;
-  background: rgba(191, 92, 54, 0.08);
+  background: rgba(17, 17, 17, 0.05);
 `
 
 const MetaLabel = styled.dt`
@@ -94,7 +93,7 @@ const MetaLabel = styled.dt`
   align-items: center;
   gap: 8px;
   color: ${({ theme }) => theme.colors.muted};
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 `
 
 const MetaValue = styled.dd`
@@ -106,7 +105,7 @@ const ActionRow = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 8px;
+  margin-top: 16px;
 `
 
 const Action = styled.button<{ $secondary?: boolean }>`
@@ -119,7 +118,7 @@ const Action = styled.button<{ $secondary?: boolean }>`
   cursor: pointer;
   color: ${({ $secondary }) => ($secondary ? 'inherit' : '#fffdf9')};
   background: ${({ theme, $secondary }) =>
-    $secondary ? theme.colors.accentSoft : theme.colors.text};
+    $secondary ? theme.colors.accentSoft : theme.colors.primary};
 `
 
 const SourceLink = styled.a`
@@ -134,13 +133,7 @@ export function PetDetailPage() {
   const pet = pets.find((entry) => entry.id === id)
 
   if (status === 'loading') {
-    return (
-      <StatusState
-        title="Loading pet details"
-        message="The gallery data is still on the way, so the detail view will appear in a moment."
-        icon={<LoaderCircle size={22} />}
-      />
-    )
+    return <PetDetailSkeleton />
   }
 
   if (status === 'error') {
@@ -219,10 +212,6 @@ export function PetDetailPage() {
             <Action onClick={() => toggleSelection(pet.id)}>
               <CheckSquare size={16} />
               {isSelected(pet.id) ? 'Remove from selection' : 'Add to selection'}
-            </Action>
-            <Action as={Link} $secondary to="/selection">
-              <FolderOpen size={16} />
-              Review selection
             </Action>
           </ActionRow>
         </div>

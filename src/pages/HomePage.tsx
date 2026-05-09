@@ -1,9 +1,10 @@
-import { AlertTriangle, Inbox, LoaderCircle, SearchX } from 'lucide-react'
+import { AlertTriangle, Inbox, SearchX } from 'lucide-react'
 import { useDeferredValue, useState } from 'react'
 import styled from 'styled-components'
 
 import { GalleryToolbar } from '../components/GalleryToolbar'
 import { Pagination } from '../components/Pagination'
+import { GalleryPageSkeleton } from '../components/PageSkeletons'
 import { PetCard } from '../components/PetCard'
 import { SelectionSummary } from '../components/SelectionSummary'
 import { StatusState } from '../components/StatusState'
@@ -17,13 +18,13 @@ const PAGE_SIZE = 8
 
 const Stack = styled.div`
   display: grid;
-  gap: 22px;
+  gap: 18px;
 `
 
 const Grid = styled.section`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px;
+  gap: 14px;
 
   @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -82,6 +83,9 @@ export function HomePage() {
   const visiblePets = matchingPets.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
   const selectedPets = pets.filter((pet) => selectedIds.includes(pet.id))
   const selectedSize = selectedPets.reduce((total, pet) => total + pet.fileSizeBytes, 0)
+  const selectedMatchingCount = matchingPets.filter((pet) => selectedIds.includes(pet.id)).length
+  const allMatchingSelected = matchingPets.length > 0 && selectedMatchingCount === matchingPets.length
+  const partiallyMatchingSelected = selectedMatchingCount > 0 && !allMatchingSelected
   
   function handleSearchChange(value: string) {
     setSearchTerm(value)
@@ -112,13 +116,7 @@ export function HomePage() {
   }
 
   if (status === 'loading') {
-    return (
-      <StatusState
-        title="Loading the gallery"
-        message="Fetching pets from the live Eulerity API and preparing the artwork, metadata, and selection tools."
-        icon={<LoaderCircle size={22} />}
-      />
-    )
+    return <GalleryPageSkeleton />
   }
 
   if (status === 'error') {
@@ -160,8 +158,16 @@ export function HomePage() {
         onSearchChange={handleSearchChange}
         sortOption={sortOption}
         onSortChange={handleSortChange}
-        onSelectAll={() => selectMany(matchingPets.map((pet) => pet.id))}
-        onClearSelection={clearSelection}
+        allSelected={allMatchingSelected}
+        partiallySelected={partiallyMatchingSelected}
+        onToggleSelectAll={(checked) => {
+          if (checked) {
+            selectMany(matchingPets.map((pet) => pet.id))
+            return
+          }
+
+          clearSelection()
+        }}
         totalResults={matchingPets.length}
       />
 

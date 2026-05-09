@@ -1,8 +1,9 @@
-import { ArrowLeft, Images, LoaderCircle, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, Images, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import styled from 'styled-components'
 
+import { SelectionPageSkeleton } from '../components/PageSkeletons'
 import { PetCard } from '../components/PetCard'
 import { SelectionSummary } from '../components/SelectionSummary'
 import { StatusState } from '../components/StatusState'
@@ -13,7 +14,7 @@ import { downloadPets } from '../utils/downloadPets'
 
 const Stack = styled.div`
   display: grid;
-  gap: 22px;
+  gap: 18px;
 `
 
 const Intro = styled.section`
@@ -31,7 +32,7 @@ const Title = styled.h1`
   align-items: center;
   gap: 12px;
   margin: 0;
-  font-family: 'Fraunces', serif;
+  font-family: 'Sora', sans-serif;
   font-size: clamp(2rem, 4vw, 3.4rem);
 `
 
@@ -44,7 +45,7 @@ const Copy = styled.p`
 const Grid = styled.section`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px;
+  gap: 14px;
 
   @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -85,13 +86,7 @@ export function SelectionPage() {
   }
 
   if (status === 'loading') {
-    return (
-      <StatusState
-        title="Loading the selection studio"
-        message="Pulling in the gallery data so your saved selections can be rehydrated."
-        icon={<LoaderCircle size={22} />}
-      />
-    )
+    return <SelectionPageSkeleton />
   }
 
   if (status === 'error') {

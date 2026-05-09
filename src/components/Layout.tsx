@@ -46,14 +46,9 @@ const Brand = styled(NavLink)`
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Fraunces', serif;
+  font-family: 'Sora', sans-serif;
   font-size: clamp(1.5rem, 2vw, 2rem);
   font-weight: 700;
-`
-
-const BrandNote = styled.p`
-  margin: 0;
-  color: ${({ theme }) => theme.colors.muted};
 `
 
 const Nav = styled.nav`
@@ -70,14 +65,16 @@ const NavItem = styled(NavLink)`
   padding: 12px 16px;
   border-radius: 10px;
   color: ${({ theme }) => theme.colors.muted};
+  background: transparent;
+  border: 1px solid transparent;
   transition:
     color 160ms ease,
-    background 160ms ease,
+    border-color 160ms ease,
     transform 160ms ease;
 
   &.active {
     color: ${({ theme }) => theme.colors.accentDeep};
-    background: ${({ theme }) => theme.colors.accentSoft};
+    border-color: ${({ theme }) => theme.colors.accentSoft};
   }
 
   &:hover {
@@ -126,7 +123,7 @@ export function Layout() {
             <BrandIcon size={22} />
             Adoptable Moments
           </Brand>
-          <BrandNote>Browse, compare, and collect the pets you want to download.</BrandNote>
+     
         </BrandBlock>
 
         <Nav aria-label="Primary">

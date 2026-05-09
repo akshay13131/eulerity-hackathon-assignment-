@@ -3,12 +3,12 @@ import styled from 'styled-components'
 
 const Stack = styled.div`
   display: grid;
-  gap: 22px;
+  gap: 18px;
 `
 
 const Hero = styled.section`
   display: grid;
-  gap: 18px;
+  gap: 14px;
   padding: clamp(24px, 4vw, 36px);
   background: ${({ theme }) => theme.colors.panelStrong};
   border: 1px solid ${({ theme }) => theme.colors.line};
@@ -21,7 +21,7 @@ const Title = styled.h1`
   align-items: center;
   gap: 12px;
   margin: 0;
-  font-family: 'Fraunces', serif;
+  font-family: 'Sora', sans-serif;
   font-size: clamp(2.2rem, 4vw, 3.8rem);
 `
 
@@ -34,7 +34,7 @@ const Copy = styled.p`
 
 const Grid = styled.section`
   display: grid;
-  gap: 18px;
+  gap: 14px;
 
   @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -53,7 +53,7 @@ const CardTitle = styled.h2`
   align-items: center;
   gap: 10px;
   margin: 0 0 12px;
-  font-family: 'Fraunces', serif;
+  font-family: 'Sora', sans-serif;
 `
 
 const CardCopy = styled.p`
@@ -68,7 +68,7 @@ export function AboutPage() {
       <Hero>
         <Title>
           <Sparkles size={28} />
-          About this build
+          About
         </Title>
         <Copy>
           This front-end is designed as a polished pet gallery experience: data is loaded with a

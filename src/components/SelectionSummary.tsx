@@ -39,7 +39,7 @@ const Label = styled.p`
 `
 
 const Value = styled.div`
-  font-family: 'Fraunces', serif;
+  font-family: 'Sora', sans-serif;
   font-size: clamp(1.6rem, 3vw, 2.5rem);
 `
 
@@ -89,7 +89,7 @@ export function SelectionSummary({
       <Actions>
         <ActionButton onClick={() => void onDownload()} disabled={isDisabled || isDownloading}>
           <Download size={16} />
-          {isDownloading ? 'Preparing downloads...' : 'Download selected'}
+          {isDownloading ? 'Preparing downloads...' : 'Download'}
         </ActionButton>
       </Actions>
     </Panel>

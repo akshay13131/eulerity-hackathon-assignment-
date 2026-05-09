@@ -25,7 +25,7 @@ const IconBadge = styled.div`
 
 const Title = styled.h2`
   margin: 0;
-  font-family: 'Fraunces', serif;
+  font-family: 'Sora', sans-serif;
   font-size: clamp(1.8rem, 3vw, 2.5rem);
 `
 

@@ -10,19 +10,19 @@ type PaginationProps = {
 const Wrap = styled.nav`
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
 `
 
 const Button = styled.button<{ $active?: boolean }>`
-  min-width: 44px;
+  min-width: 40px;
   border: 1px solid
-    ${({ theme, $active }) => ($active ? theme.colors.text : theme.colors.line)};
-  border-radius: 10px;
-  padding: 10px 14px;
+    ${({ theme, $active }) => ($active ? theme.colors.accentDeep : theme.colors.line)};
+  border-radius: 8px;
+  padding: 9px 12px;
   background: ${({ theme, $active }) =>
-    $active ? theme.colors.text : theme.colors.panelStrong};
+    $active ? theme.colors.accentDeep : theme.colors.panelStrong};
   color: ${({ $active }) => ($active ? '#fffdf9' : 'inherit')};
   cursor: pointer;
 `

@@ -1,7 +1,7 @@
 import { createGlobalStyle } from 'styled-components'
 
 export const GlobalStyles = createGlobalStyle`
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap');
 
   * {
     box-sizing: border-box;
@@ -13,11 +13,13 @@ export const GlobalStyles = createGlobalStyle`
 
   body {
     margin: 0;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
     color: ${({ theme }) => theme.colors.text};
     background:
       radial-gradient(circle at top left, rgba(255, 215, 179, 0.65), transparent 30%),
-      radial-gradient(circle at top right, rgba(191, 92, 54, 0.16), transparent 28%),
+      radial-gradient(circle at top right, rgba(17, 17, 17, 0.08), transparent 28%),
       linear-gradient(180deg, #f9f3ea 0%, #efe6db 100%);
     min-height: 100vh;
   }
@@ -47,6 +49,13 @@ export const GlobalStyles = createGlobalStyle`
     font: inherit;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.03em;
+  }
+
   img {
     display: block;
     max-width: 100%;
@@ -57,6 +66,6 @@ export const GlobalStyles = createGlobalStyle`
   }
 
   ::selection {
-    background: rgba(191, 92, 54, 0.18);
+    background: rgba(17, 17, 17, 0.16);
   }
 `
