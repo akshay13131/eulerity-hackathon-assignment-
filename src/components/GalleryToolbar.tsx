@@ -34,12 +34,6 @@ const SearchField = styled.label`
   color: ${({ theme }) => theme.colors.muted};
 `
 
-const FieldLabel = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-`
-
 const SearchWrap = styled.div`
   position: relative;
 `
