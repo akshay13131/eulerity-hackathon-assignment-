@@ -76,7 +76,7 @@ const LeftControls = styled.div`
   gap: 12px;
 
   @media (min-width: ${({ theme }) => theme.breakpoints.desktop}) {
-    grid-template-columns: minmax(340px, 520px) minmax(220px, 260px);
+    grid-template-columns: minmax(280px, 420px) minmax(220px, 250px);
     align-items: center;
   }
 `

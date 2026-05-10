@@ -7,22 +7,25 @@ type SelectionSummaryProps = {
   onDownload: () => Promise<void>
   isDownloading: boolean
   isDisabled: boolean
+  compact?: boolean
 }
 
-const Panel = styled.section`
+const Panel = styled.section<{ $compact?: boolean }>`
   display: grid;
   gap: 16px;
   padding: 22px;
-  background:
-    linear-gradient(135deg, rgba(255, 250, 243, 0.92), rgba(255, 239, 229, 0.9)),
-    ${({ theme }) => theme.colors.panelStrong};
+  background: ${({ theme }) => theme.colors.panelStrong};
   border: 1px solid ${({ theme }) => theme.colors.line};
   border-radius: 14px;
   box-shadow: ${({ theme }) => theme.colors.shadow};
 
   @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    grid-template-columns: 1fr auto;
-    align-items: center;
+    grid-template-columns: ${({ $compact }) => ($compact ? '1fr' : '1fr auto')};
+    align-items: ${({ $compact }) => ($compact ? 'start' : 'center')};
+    align-content: ${({ $compact }) => ($compact ? 'space-between' : 'normal')};
+    height: ${({ $compact }) => ($compact ? '100%' : 'auto')};
+    min-height: ${({ $compact }) => ($compact ? '100%' : 'auto')};
+    grid-template-rows: ${({ $compact }) => ($compact ? 'auto 1fr auto' : 'none')};
   }
 `
 
@@ -35,23 +38,32 @@ const Label = styled.p`
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.18em;
+  line-height: 1.2;
   text-transform: uppercase;
 `
 
 const Value = styled.div`
   font-family: 'Sora', sans-serif;
-  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-size: clamp(1.7rem, 2.2vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 `
 
 const Supporting = styled.p`
   margin: 8px 0 0;
   color: ${({ theme }) => theme.colors.muted};
+  font-size: 0.98rem;
+  line-height: 1.55;
 `
 
 const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  align-items: flex-end;
+  margin-top: auto;
 `
 
 const ActionButton = styled.button<{ $secondary?: boolean }>`
@@ -74,9 +86,10 @@ export function SelectionSummary({
   onDownload,
   isDownloading,
   isDisabled,
+  compact = false,
 }: SelectionSummaryProps) {
   return (
-    <Panel>
+    <Panel $compact={compact}>
       <div>
         <Label>
           <FolderHeart size={16} />

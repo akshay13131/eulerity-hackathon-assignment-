@@ -21,6 +21,32 @@ const Stack = styled.div`
   gap: 18px;
 `
 
+const ContentLayout = styled.div`
+  display: grid;
+  gap: 18px;
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: stretch;
+  }
+`
+
+const Sidebar = styled.aside`
+  @media (min-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    display: flex;
+    min-height: 100%;
+  }
+
+  & > * {
+    flex: 1;
+  }
+`
+
+const MainColumn = styled.div`
+  display: grid;
+  gap: 18px;
+`
+
 const Grid = styled.section`
   display: grid;
   grid-template-columns: 1fr;
@@ -145,54 +171,61 @@ export function HomePage() {
 
   return (
     <Stack>
-      <SelectionSummary
-        count={selectedPets.length}
-        sizeLabel={formatBytes(selectedSize)}
-        onDownload={handleDownloadSelected}
-        isDownloading={isDownloading}
-        isDisabled={selectedPets.length === 0}
-      />
+      <ContentLayout>
+        <Sidebar>
+          <SelectionSummary
+            count={selectedPets.length}
+            sizeLabel={formatBytes(selectedSize)}
+            onDownload={handleDownloadSelected}
+            isDownloading={isDownloading}
+            isDisabled={selectedPets.length === 0}
+            compact
+          />
+        </Sidebar>
 
-      <GalleryToolbar
-        searchTerm={searchTerm}
-        onSearchChange={handleSearchChange}
-        sortOption={sortOption}
-        onSortChange={handleSortChange}
-        allSelected={allMatchingSelected}
-        partiallySelected={partiallyMatchingSelected}
-        onToggleSelectAll={(checked) => {
-          if (checked) {
-            selectMany(matchingPets.map((pet) => pet.id))
-            return
-          }
+        <MainColumn>
+          <GalleryToolbar
+            searchTerm={searchTerm}
+            onSearchChange={handleSearchChange}
+            sortOption={sortOption}
+            onSortChange={handleSortChange}
+            allSelected={allMatchingSelected}
+            partiallySelected={partiallyMatchingSelected}
+            onToggleSelectAll={(checked) => {
+              if (checked) {
+                selectMany(matchingPets.map((pet) => pet.id))
+                return
+              }
 
-          clearSelection()
-        }}
-        totalResults={matchingPets.length}
-      />
+              clearSelection()
+            }}
+            totalResults={matchingPets.length}
+          />
 
-      {matchingPets.length === 0 ? (
-        <StatusState
-          title="No pets match this search"
-          message="Try a different name, remove a few filters, or clear the search box to bring the gallery back."
-          icon={<SearchX size={22} />}
-        />
-      ) : (
-        <>
-          <Grid>
-            {visiblePets.map((pet) => (
-              <PetCard
-                key={pet.id}
-                pet={pet}
-                isSelected={isSelected(pet.id)}
-                onToggleSelection={() => toggleSelection(pet.id)}
-              />
-            ))}
-          </Grid>
+          {matchingPets.length === 0 ? (
+            <StatusState
+              title="No pets match this search"
+              message="Try a different name, remove a few filters, or clear the search box to bring the gallery back."
+              icon={<SearchX size={22} />}
+            />
+          ) : (
+            <>
+              <Grid>
+                {visiblePets.map((pet) => (
+                  <PetCard
+                    key={pet.id}
+                    pet={pet}
+                    isSelected={isSelected(pet.id)}
+                    onToggleSelection={() => toggleSelection(pet.id)}
+                  />
+                ))}
+              </Grid>
 
-          <Pagination currentPage={safePage} totalPages={totalPages} onPageChange={handlePageChange} />
-        </>
-      )}
+              <Pagination currentPage={safePage} totalPages={totalPages} onPageChange={handlePageChange} />
+            </>
+          )}
+        </MainColumn>
+      </ContentLayout>
     </Stack>
   )
 }

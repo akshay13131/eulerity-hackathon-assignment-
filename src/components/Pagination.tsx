@@ -10,20 +10,27 @@ type PaginationProps = {
 const Wrap = styled.nav`
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 5px;
   align-items: center;
   justify-content: flex-end;
 `
 
 const Button = styled.button<{ $active?: boolean }>`
-  min-width: 40px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
   border: 1px solid
     ${({ theme, $active }) => ($active ? theme.colors.accentDeep : theme.colors.line)};
   border-radius: 8px;
-  padding: 9px 12px;
+  padding: 0;
   background: ${({ theme, $active }) =>
     $active ? theme.colors.accentDeep : theme.colors.panelStrong};
   color: ${({ $active }) => ($active ? '#fffdf9' : 'inherit')};
+  font-size: 0.95rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 `
 
@@ -33,7 +40,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
   return (
     <Wrap aria-label="Pet gallery pagination">
       <Button onClick={() => onPageChange(currentPage - 1)} disabled={currentPage === 1}>
-        <ChevronLeft size={16} />
+        <ChevronLeft size={15} />
       </Button>
 
       {pageNumbers.map((pageNumber) => (
@@ -48,7 +55,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
       ))}
 
       <Button onClick={() => onPageChange(currentPage + 1)} disabled={currentPage === totalPages}>
-        <ChevronRight size={16} />
+        <ChevronRight size={15} />
       </Button>
     </Wrap>
   )

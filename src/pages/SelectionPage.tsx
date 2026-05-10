@@ -17,6 +17,32 @@ const Stack = styled.div`
   gap: 18px;
 `
 
+const ContentLayout = styled.div`
+  display: grid;
+  gap: 18px;
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: stretch;
+  }
+`
+
+const Sidebar = styled.aside`
+  @media (min-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    display: flex;
+    min-height: 100%;
+  }
+
+  & > * {
+    flex: 1;
+  }
+`
+
+const MainColumn = styled.div`
+  display: grid;
+  gap: 18px;
+`
+
 const Intro = styled.section`
   display: grid;
   gap: 12px;
@@ -119,32 +145,39 @@ export function SelectionPage() {
         </Copy>
       </Intro>
 
-      <SelectionSummary
-        count={selectedPets.length}
-        sizeLabel={formatBytes(totalSize)}
-        onDownload={handleDownloadSelected}
-        isDownloading={isDownloading}
-        isDisabled={selectedPets.length === 0}
-      />
+      <ContentLayout>
+        <Sidebar>
+          <SelectionSummary
+            count={selectedPets.length}
+            sizeLabel={formatBytes(totalSize)}
+            onDownload={handleDownloadSelected}
+            isDownloading={isDownloading}
+            isDisabled={selectedPets.length === 0}
+            compact
+          />
+        </Sidebar>
 
-      {selectedPets.length === 0 ? (
-        <StatusState
-          title="Nothing is selected yet"
-          message="Choose a few pets from the gallery, then come back here to download them together."
-          icon={<Images size={22} />}
-        />
-      ) : (
-        <Grid>
-          {selectedPets.map((pet) => (
-            <PetCard
-              key={pet.id}
-              pet={pet}
-              isSelected={isSelected(pet.id)}
-              onToggleSelection={() => toggleSelection(pet.id)}
+        <MainColumn>
+          {selectedPets.length === 0 ? (
+            <StatusState
+              title="Nothing is selected yet"
+              message="Choose a few pets from the gallery, then come back here to download them together."
+              icon={<Images size={22} />}
             />
-          ))}
-        </Grid>
-      )}
+          ) : (
+            <Grid>
+              {selectedPets.map((pet) => (
+                <PetCard
+                  key={pet.id}
+                  pet={pet}
+                  isSelected={isSelected(pet.id)}
+                  onToggleSelection={() => toggleSelection(pet.id)}
+                />
+              ))}
+            </Grid>
+          )}
+        </MainColumn>
+      </ContentLayout>
     </Stack>
   )
 }

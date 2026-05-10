@@ -20,6 +20,26 @@ const SummaryShell = styled.section`
     grid-template-columns: 1fr auto;
     align-items: center;
   }
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    height: 100%;
+    align-content: space-between;
+  }
+`
+
+const GalleryContentShell = styled.div`
+  display: grid;
+  gap: 18px;
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: stretch;
+  }
+`
+
+const MainColumnShell = styled.div`
+  display: grid;
+  gap: 18px;
 `
 
 const ToolbarShell = styled.section`
@@ -125,7 +145,7 @@ const ActionRow = styled.div`
 const PaginationShell = styled.div`
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 5px;
 `
 
 const TileImageShell = styled.div`
@@ -145,42 +165,46 @@ function GalleryTileSkeleton() {
 export function GalleryPageSkeleton() {
   return (
     <Stack aria-label="Loading gallery">
-      <SummaryShell>
-        <div>
-          <SkeletonBlock $width="160px" $height="14px" />
-          <SkeletonBlock $width="320px" $height="34px" />
-          <SkeletonBlock $width="180px" $height="16px" />
-        </div>
+      <GalleryContentShell>
+        <SummaryShell>
+          <div>
+            <SkeletonBlock $width="160px" $height="14px" />
+            <SkeletonBlock $width="210px" $height="34px" />
+            <SkeletonBlock $width="150px" $height="16px" />
+          </div>
 
-        <SkeletonBlock $width="126px" $height="44px" />
-      </SummaryShell>
+          <SkeletonBlock $width="126px" $height="44px" />
+        </SummaryShell>
 
-      <ToolbarShell>
-        <ResultRowShell>
-          <SkeletonBlock $width="116px" $height="34px" $radius="999px" />
-        </ResultRowShell>
+        <MainColumnShell>
+          <ToolbarShell>
+            <ResultRowShell>
+              <SkeletonBlock $width="116px" $height="34px" $radius="999px" />
+            </ResultRowShell>
 
-        <ControlsRowShell>
-          <LeftControlsShell>
-            <SkeletonBlock $height="52px" $radius="12px" />
-            <SkeletonBlock $width="100%" $height="52px" $radius="12px" />
-          </LeftControlsShell>
+            <ControlsRowShell>
+              <LeftControlsShell>
+                <SkeletonBlock $height="52px" $radius="12px" />
+                <SkeletonBlock $width="100%" $height="52px" $radius="12px" />
+              </LeftControlsShell>
 
-          <SkeletonBlock $width="112px" $height="52px" $radius="12px" />
-        </ControlsRowShell>
-      </ToolbarShell>
+              <SkeletonBlock $width="112px" $height="52px" $radius="12px" />
+            </ControlsRowShell>
+          </ToolbarShell>
 
-      <Grid>
-        {Array.from({ length: 8 }, (_, index) => (
-          <GalleryTileSkeleton key={index} />
-        ))}
-      </Grid>
+          <Grid>
+            {Array.from({ length: 8 }, (_, index) => (
+              <GalleryTileSkeleton key={index} />
+            ))}
+          </Grid>
 
-      <PaginationShell aria-hidden="true">
-        <SkeletonBlock $width="40px" $height="40px" $radius="8px" />
-        <SkeletonBlock $width="40px" $height="40px" $radius="8px" />
-        <SkeletonBlock $width="40px" $height="40px" $radius="8px" />
-      </PaginationShell>
+          <PaginationShell aria-hidden="true">
+            <SkeletonBlock $width="36px" $height="36px" $radius="8px" />
+            <SkeletonBlock $width="36px" $height="36px" $radius="8px" />
+            <SkeletonBlock $width="36px" $height="36px" $radius="8px" />
+          </PaginationShell>
+        </MainColumnShell>
+      </GalleryContentShell>
     </Stack>
   )
 }
@@ -196,21 +220,25 @@ export function SelectionPageSkeleton() {
         <SkeletonBlock $width="72%" $height="16px" />
       </IntroShell>
 
-      <SummaryShell>
-        <div>
-          <SkeletonBlock $width="160px" $height="14px" />
-          <SkeletonBlock $width="320px" $height="34px" />
-          <SkeletonBlock $width="180px" $height="16px" />
-        </div>
+      <GalleryContentShell>
+        <SummaryShell>
+          <div>
+            <SkeletonBlock $width="160px" $height="14px" />
+            <SkeletonBlock $width="210px" $height="34px" />
+            <SkeletonBlock $width="150px" $height="16px" />
+          </div>
 
-        <SkeletonBlock $width="126px" $height="44px" />
-      </SummaryShell>
+          <SkeletonBlock $width="126px" $height="44px" />
+        </SummaryShell>
 
-      <Grid>
-        {Array.from({ length: 4 }, (_, index) => (
-          <GalleryTileSkeleton key={index} />
-        ))}
-      </Grid>
+        <MainColumnShell>
+          <Grid>
+            {Array.from({ length: 4 }, (_, index) => (
+              <GalleryTileSkeleton key={index} />
+            ))}
+          </Grid>
+        </MainColumnShell>
+      </GalleryContentShell>
     </Stack>
   )
 }

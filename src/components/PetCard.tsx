@@ -10,7 +10,7 @@ type PetCardProps = {
   onToggleSelection: () => void
 }
 
-// https://dribbble.com/shots/19687689-Assets
+
 
 const Card = styled.article`
   position: relative;
