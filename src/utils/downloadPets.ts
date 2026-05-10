@@ -35,7 +35,6 @@ async function downloadAsset(url: string, fileName: string) {
 }
 
 export async function downloadPets(pets: Pet[]) {
-  // Download sequentially so browsers reliably honor multiple downloads.
   for (const pet of pets) {
     const extension = fileExtensionFromUrl(pet.imageUrl)
     await downloadAsset(pet.imageUrl, `${sanitizeFileName(pet.title)}${extension}`)
