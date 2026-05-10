@@ -17,12 +17,11 @@ const SummaryShell = styled.section`
   box-shadow: ${({ theme }) => theme.colors.shadow};
 
   @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
-
-  @media (min-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
     height: 100%;
+    min-height: 100%;
     align-content: space-between;
   }
 `
@@ -148,6 +147,11 @@ const PaginationShell = styled.div`
   gap: 5px;
 `
 
+const SummaryCopyShell = styled.div`
+  display: grid;
+  gap: 8px;
+`
+
 const TileImageShell = styled.div`
   aspect-ratio: 4 / 3;
 `
@@ -167,11 +171,13 @@ export function GalleryPageSkeleton() {
     <Stack aria-label="Loading gallery">
       <GalleryContentShell>
         <SummaryShell>
-          <div>
-            <SkeletonBlock $width="160px" $height="14px" />
-            <SkeletonBlock $width="210px" $height="34px" />
-            <SkeletonBlock $width="150px" $height="16px" />
-          </div>
+          <SummaryCopyShell>
+            <SkeletonBlock $width="min(160px, 100%)" $height="14px" />
+            <SkeletonBlock $width="100%" $height="34px" />
+            <SkeletonBlock $width="min(150px, 78%)" $height="16px" />
+          </SummaryCopyShell>
+
+          <div />
 
           <SkeletonBlock $width="126px" $height="44px" />
         </SummaryShell>
@@ -222,11 +228,13 @@ export function SelectionPageSkeleton() {
 
       <GalleryContentShell>
         <SummaryShell>
-          <div>
-            <SkeletonBlock $width="160px" $height="14px" />
-            <SkeletonBlock $width="210px" $height="34px" />
-            <SkeletonBlock $width="150px" $height="16px" />
-          </div>
+          <SummaryCopyShell>
+            <SkeletonBlock $width="min(160px, 100%)" $height="14px" />
+            <SkeletonBlock $width="100%" $height="34px" />
+            <SkeletonBlock $width="min(150px, 78%)" $height="16px" />
+          </SummaryCopyShell>
+
+          <div />
 
           <SkeletonBlock $width="126px" $height="44px" />
         </SummaryShell>
